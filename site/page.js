@@ -22,6 +22,7 @@
   const show = e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
+    stop();
     let v = film.querySelector("video");
     if (!v) {
       v = document.createElement("video");
@@ -41,6 +42,38 @@
   };
   if (still) for (const a of [still, ...document.querySelectorAll(".see")]) a.addEventListener("click", show);
   const box = document.querySelector(".live");
+  let peek, near = false, gone = false, wait;
+  const sync = () => {
+    if (gone || !near || box?.matches(".on, .busy")) peek?.pause();
+    else if (!peek) load();
+    else if (peek.src) peek.play().catch(() => {});
+  };
+  const load = async () => {
+    const v = peek = document.createElement("video");
+    v.muted = v.loop = v.playsInline = v.disablePictureInPicture = true; v.tabIndex = -1; v.setAttribute("aria-hidden", "true");
+    v.addEventListener("playing", () => v.classList.add("on"));
+    still.insertBefore(v, still.querySelector("span"));
+    try {
+      const r = await fetch(still.href.replace(".mp4", "-peek.mp4"));
+      if (!r.ok) return;
+      const clip = await r.blob();
+      if (gone) return;
+      v.src = URL.createObjectURL(clip); sync();
+    } catch {}
+  };
+  const stop = () => {
+    gone = true;
+    if (!peek) return;
+    peek.pause(); URL.revokeObjectURL(peek.src); peek.removeAttribute("src"); peek.load(); peek.remove();
+  };
+  if (still && !matchMedia("(prefers-reduced-motion:reduce)").matches && !navigator.connection?.saveData) {
+    new IntersectionObserver(seen => {
+      clearTimeout(wait);
+      if (seen.at(-1).intersectionRatio >= .5) wait = setTimeout(() => { near = true; sync(); }, 900);
+      else { near = false; sync(); }
+    }, { threshold: .5 }).observe(film);
+    if (box) new MutationObserver(sync).observe(box, { attributeFilter: ["class"] });
+  }
   if (!box) return;
   const key = box.querySelector(".key"), label = key.querySelector("span"), words = [...box.querySelectorAll(".heard i")], made = box.querySelector("#made");
   const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, rest = ms => new Promise(r => setTimeout(r, ms));
