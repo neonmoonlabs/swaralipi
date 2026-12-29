@@ -18,25 +18,28 @@
     for (const o of picks) o.setAttribute("aria-pressed", o === b);
     out.textContent = b.dataset.text; out.lang = b.dataset.lang; out.dir = b.dataset.lang === "ar" ? "rtl" : "ltr";
   });
-  for (const a of document.querySelectorAll(".film")) a.addEventListener("click", e => {
-    if (!window.HTMLDialogElement || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const film = document.querySelector(".film"), still = film && film.querySelector("a");
+  const show = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    const d = document.createElement("dialog"), v = document.createElement("video"), x = document.createElement("button");
-    d.className = "cine"; x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", a.dataset.shut);
-    v.controls = v.playsInline = true; v.poster = a.querySelector("img").src;
-    let whole = false, kept = "";
-    v.addEventListener("error", async () => {
-      if (whole) return;
-      whole = true;
-      try { kept = URL.createObjectURL(await (await fetch(a.href)).blob()); v.src = kept; await v.play(); } catch {}
-    });
-    v.src = a.href;
-    x.addEventListener("click", () => d.close());
-    d.addEventListener("click", e => { if (e.target === d) d.close(); });
-    d.addEventListener("close", () => { whole = true; v.pause(); v.removeAttribute("src"); v.load(); d.remove(); if (kept) URL.revokeObjectURL(kept); root.style.overflow = ""; });
-    d.append(v, x); document.body.append(d); root.style.overflow = "hidden"; d.showModal();
+    let v = film.querySelector("video");
+    if (!v) {
+      v = document.createElement("video");
+      v.controls = v.playsInline = true; v.tabIndex = 0;
+      let whole = false;
+      v.addEventListener("error", async () => {
+        if (whole) return;
+        whole = true;
+        try { v.src = URL.createObjectURL(await (await fetch(still.href)).blob()); await v.play(); } catch {}
+      });
+      v.src = still.href;
+      still.replaceWith(v);
+    }
     v.play().catch(() => {});
-  });
+    if (e.currentTarget !== still) film.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    v.focus({ preventScroll: true });
+  };
+  if (still) for (const a of [still, ...document.querySelectorAll(".see")]) a.addEventListener("click", show);
   const box = document.querySelector(".live");
   if (!box) return;
   const key = box.querySelector(".key"), label = key.querySelector("span"), words = [...box.querySelectorAll(".heard i")], made = box.querySelector("#made");
