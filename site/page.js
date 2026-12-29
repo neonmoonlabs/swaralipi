@@ -18,6 +18,25 @@
     for (const o of picks) o.setAttribute("aria-pressed", o === b);
     out.textContent = b.dataset.text; out.lang = b.dataset.lang; out.dir = b.dataset.lang === "ar" ? "rtl" : "ltr";
   });
+  for (const a of document.querySelectorAll(".film")) a.addEventListener("click", e => {
+    if (!window.HTMLDialogElement || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const d = document.createElement("dialog"), v = document.createElement("video"), x = document.createElement("button");
+    d.className = "cine"; x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", a.dataset.shut);
+    v.controls = v.playsInline = true; v.poster = a.querySelector("img").src;
+    let whole = false, kept = "";
+    v.addEventListener("error", async () => {
+      if (whole) return;
+      whole = true;
+      try { kept = URL.createObjectURL(await (await fetch(a.href)).blob()); v.src = kept; await v.play(); } catch {}
+    });
+    v.src = a.href;
+    x.addEventListener("click", () => d.close());
+    d.addEventListener("click", e => { if (e.target === d) d.close(); });
+    d.addEventListener("close", () => { whole = true; v.pause(); v.removeAttribute("src"); v.load(); d.remove(); if (kept) URL.revokeObjectURL(kept); root.style.overflow = ""; });
+    d.append(v, x); document.body.append(d); root.style.overflow = "hidden"; d.showModal();
+    v.play().catch(() => {});
+  });
   const box = document.querySelector(".live");
   if (!box) return;
   const key = box.querySelector(".key"), label = key.querySelector("span"), words = [...box.querySelectorAll(".heard i")], made = box.querySelector("#made");
@@ -45,5 +64,5 @@
   addEventListener("keydown", e => { if (e.key === "F9") { e.preventDefault(); hold(true); } });
   addEventListener("keyup", e => { if (e.key === "F9") hold(false); });
   addEventListener("blur", () => hold(false));
-  if (!calm && !location.hash) setTimeout(play, 700);
+  if (!calm) new IntersectionObserver((seen, eye) => { if (seen.some(s => s.isIntersecting)) { eye.disconnect(); setTimeout(play, 400); } }, { threshold: .6 }).observe(box);
 })();

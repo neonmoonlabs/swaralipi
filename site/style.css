@@ -150,3 +150,27 @@ html[lang=en] h1{font-size:clamp(38px,4.3vw,66px)}
 .kalo .prod .scene{animation:none}
 
 .btn.soon,.android .get .soon{opacity:.6;cursor:default;pointer-events:none;order:0;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+
+.film{position:relative;display:block;overflow:hidden;border-radius:26px;background:#08080a;color:#fff;aspect-ratio:2/3;width:min(100%,440px);justify-self:center;box-shadow:0 0 0 1px #ff2e7e59,0 0 70px -14px #ff2e7e8c,0 40px 90px -30px #000}
+.film img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.film span{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:16px;padding:26px 24px 24px;background:linear-gradient(0deg,#08080a 78%,transparent)}
+.film svg{flex:none;width:62px;height:62px;padding:15px;border-radius:50%;background:#ff2e7e;box-shadow:0 0 34px #ff2e7e99;transition:transform .2s}
+.film svg path,.sada .film svg path{fill:#fff;stroke:#fff;stroke-width:1.6;stroke-dasharray:none}
+.film:hover svg{transform:scale(1.08)}
+.film b{font-size:23px;font-weight:650;line-height:1.25}.film small{display:block;font-size:16.5px;font-weight:400;color:#d9d9e0}
+.sada .film{box-shadow:0 0 0 1px #0000001f,0 40px 80px -34px #00000080}
+.hero>.film{flex:none;width:340px;margin:60px clamp(20px,5vw,80px) 0 auto}
+.prod>.film{width:min(100%,430px);margin:0}
+.cine{position:fixed;inset:0;margin:auto;padding:0;border:0;background:none;max-width:none;max-height:none;width:min(94vw,calc(92dvh*9/16));height:auto;aspect-ratio:9/16;overflow:visible}
+.cine::backdrop{background:#000000db}
+.cine video{display:block;width:100%;height:100%;border-radius:18px;background:#08080a}
+.cine button{position:absolute;top:10px;right:10px;width:48px;height:48px;border:0;border-radius:50%;background:#000000a6;color:#fff;font:400 32px/1 Anek,sans-serif;cursor:pointer}
+.cine button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.demo{padding-top:70px!important;padding-bottom:0!important}
+.demo .live{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;gap:22px 48px;padding:44px 48px;max-width:none}
+.demo .win{grid-area:1/2/3/3}
+@media(max-width:900px){
+.hero:not(.prod){flex-direction:column}
+.hero>.film{width:calc(100% - 40px);margin:34px 20px 40px;aspect-ratio:16/11}.prod>.film{width:100%;margin:0}
+.film img{object-position:50% 82%}.film span{padding:20px 18px 16px;gap:14px}.film svg{width:54px;height:54px;padding:13px}.film b{font-size:20px}.film small{font-size:16px}
+.demo{padding-top:30px!important}.demo .live{display:flex;padding:26px 20px;gap:20px}}
