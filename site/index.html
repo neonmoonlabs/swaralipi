@@ -8,18 +8,23 @@
 <meta property="og:title" content="Neon Moon Labs">
 <meta property="og:description" content="Neon Moon Labs কম্পিউটার আর ফোনের জন্য রোজকার কাজ সহজ করার সফটওয়্যার বানায়।">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://neonmoonlabs.pages.dev/share-home.png">
+<meta property="og:image" content="https://neonmoonlabs.com/share-home.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#08080a">
 <script>(r=>{let m;try{m=localStorage.mode}catch(e){}
 if(m!=="sada"&&m!=="kalo")m=matchMedia("(prefers-color-scheme:light)").matches?"sada":"kalo";
 r.classList.remove("kalo","sada");r.classList.add(m)})(document.documentElement)</script>
+<script>(r=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const go=()=>{r.classList.remove("neon-wait");r.classList.add("neon-go")};
+if(!r.classList.contains("kalo"))return go();
+r.classList.add("neon-wait");
+Promise.race([Promise.allSettled(["wall-off.webp","wall.webp","wordmark-off.svg","wordmark-on.svg"].map(n=>{const i=new Image;i.src="img/"+n;return i.decode()})),new Promise(f=>setTimeout(f,3000))]).then(go)})(document.documentElement)</script>
 <link rel="icon" href="moon.svg">
 <link rel="preload" href="fonts/anek-bn.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="index.html"><svg class="mark" viewBox="-128 -128 256 256" aria-hidden="true"><g transform="rotate(-28)"><path d="M59.27,-70.36 A92,92 0 1 0 59.27,70.36 A72,72 0 1 1 59.27,-70.36 Z" pathLength="100"/><path class="hot" d="M59.27,-70.36 A92,92 0 1 0 59.27,70.36 A72,72 0 1 1 59.27,-70.36 Z" pathLength="100"/></g></svg><span lang="en">Neon Moon Labs</span></a><nav><a href="#soft">সফটওয়্যার</a><a href="#how">আমাদের কথা</a><a href="#talk">যোগাযোগ</a></nav><div class="side"><a class="lang" href="en/index.html" lang="en">English</a><button class="mode" type="button" aria-label="আলো আর অন্ধকার বদলান"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.35 5.35l1.56 1.56M17.09 17.09l1.56 1.56M5.35 18.65l1.56-1.56M17.09 6.91l1.56-1.56"/></svg><svg class="night" viewBox="0 0 24 24"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z"/></svg></button></div></header>
+<header class="top"><a class="brand" href="index.html"><i class="word" aria-hidden="true"></i><svg class="mark" viewBox="-128 -128 256 256" aria-hidden="true"><g transform="rotate(-28)"><path d="M59.27,-70.36 A92,92 0 1 0 59.27,70.36 A72,72 0 1 1 59.27,-70.36 Z" pathLength="100"/><path class="hot" d="M59.27,-70.36 A92,92 0 1 0 59.27,70.36 A72,72 0 1 1 59.27,-70.36 Z" pathLength="100"/></g></svg><span lang="en">Neon Moon Labs</span></a><nav><a href="#soft">সফটওয়্যার</a><a href="#how">আমাদের কথা</a><a href="#talk">যোগাযোগ</a></nav><div class="side"><a class="lang" href="en/index.html" lang="en">English</a><button class="mode" type="button" aria-label="আলো আর অন্ধকার বদলান"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.35 5.35l1.56 1.56M17.09 17.09l1.56 1.56M5.35 18.65l1.56-1.56M17.09 6.91l1.56-1.56"/></svg><svg class="night" viewBox="0 0 24 24"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z"/></svg></button></div></header>
 <main>
 <section class="hero"><div class="scene"></div><div class="say"><svg class="sky" viewBox="-128 -128 256 256" aria-hidden="true"><g transform="rotate(-28)"><path d="M59.27,-70.36 A92,92 0 1 0 59.27,70.36 A72,72 0 1 1 59.27,-70.36 Z" pathLength="100"/><path class="hot" d="M59.27,-70.36 A92,92 0 1 0 59.27,70.36 A72,72 0 1 1 59.27,-70.36 Z" pathLength="100"/></g></svg>
 <h1><span>রোজকার কাজ</span> <strong>সহজ করার সফটওয়্যার</strong></h1>
@@ -30,7 +35,7 @@ r.classList.remove("kalo","sada");r.classList.add(m)})(document.documentElement)
 <p>ইমেইল, চ্যাট, ওয়ার্ড, যেখানে লিখতে চান সেখানেই। কথার মাঝে ভুল শুধরে নিলে লেখাতেও ঠিকটাই আসে। বাংলাসহ ২১ ভাষায় চলে।</p>
 <ul><li>Windows</li><li>Android</li></ul><a class="btn" href="swaralipi/index.html">স্বরলিপি দেখুন</a></div>
 <div class="show"><div class="said"><i class="wave" aria-hidden="true"><b style="--h:30"></b><b style="--h:62"></b><b style="--h:45"></b><b style="--h:90"></b><b style="--h:55"></b><b style="--h:100"></b><b style="--h:70"></b><b style="--h:38"></b><b style="--h:80"></b><b style="--h:50"></b><b style="--h:28"></b></i><p><small>মুখে বললেন</small>কালকের মিটিং তিনটায়, না না, বিকেল চারটায় হবে, সবাই সময়মতো চলে আসবেন</p></div>
-<div class="win"><div class="bar"><span>নতুন মেসেজ</span><i></i><i></i><i></i></div><div class="to">প্রাপক <b>অফিস টিম</b></div><p class="typed">কালকের মিটিং বিকেল ৪টায় হবে। সবাই সময়মতো চলে আসবেন।<u></u></p></div></div><div class="film" id="film"><a href="video/launch-8.mp4"><img src="img/launch-8.webp" width="720" height="1280" alt=""><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg><b>ভিডিওটা দেখুন<small>স্বরলিপি কী করে</small></b></span></a></div></article>
+<div class="win"><div class="bar"><span>নতুন মেসেজ</span><i></i><i></i><i></i></div><div class="to">প্রাপক <b>অফিস টিম</b></div><p class="typed">কালকের মিটিং বিকেল ৪টায় হবে। সবাই সময়মতো চলে আসবেন।<u></u></p></div></div><div class="film" id="film"><a href="video/launch-9.mp4"><img src="img/launch-8.webp" width="720" height="1280" alt=""><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg><b>ভিডিওটা দেখুন<small>স্বরলিপি কী করে</small></b></span></a></div></article>
 <p class="next">স্বরলিপি আমাদের প্রথম সফটওয়্যার। পরেরগুলোও এই পাতাতেই আসবে।</p></section>
 <section class="how" id="how"><h2>যেভাবে বানাই</h2><div class="rows">
 <div><h3>নিজের ভাষায়</h3><p>বোতাম, লেখা আর সাহায্য, সব আপনার ভাষায়।</p></div><div><h3>শেখার ঝামেলা ছাড়া</h3><p>অ্যাপ বসিয়ে অল্প কয়েকটা ধাপেই কাজ শুরু করা যায়।</p></div><div><h3>পাশে মানুষ আছে</h3><p>আটকে গেলে অ্যাপ থেকেই লিখুন, আমরা উত্তর দিই।</p></div></div></section>

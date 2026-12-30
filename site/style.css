@@ -202,3 +202,21 @@ html[lang=en] h1{font-size:clamp(38px,4.3vw,66px)}
 .hero:not(.prod) .scene{background-size:auto 440px;-webkit-mask:linear-gradient(0deg,#000 300px,transparent 400px);mask:linear-gradient(0deg,#000 300px,transparent 400px)}}
 @media(min-width:901px) and (max-width:1150px){
 .hero .scene{background-position:right -150px center}.hero .say p{max-width:19em}.prod{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* Neon Moon Labs: the sign switches on. Dark mode only; light mode is untouched.
+   Goes at the END of style.css. Paths are relative to style.css, like the wall picture. */
+.kalo:has(.word) .scene{background-image:linear-gradient(0deg,#08080a,transparent 16%),url(img/wall-off.webp);animation:none}
+.kalo:has(.word) .scene::before{content:"";position:absolute;inset:0;background:inherit;background-image:linear-gradient(0deg,#08080a,transparent 16%),url(img/wall.webp)}
+.word{display:none}
+.kalo .word{display:block;position:relative;width:268px;height:60px;margin:-9px 0 -9px -8px;background:url(img/wordmark-off.svg) 0/100% 100% no-repeat}
+.kalo .word::before{content:"";position:absolute;inset:0;background:url(img/wordmark-on.svg) 0/100% 100% no-repeat}
+.kalo .brand:has(.word) .mark{display:none}
+.kalo .brand .word~span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:900px){.kalo .word{width:214px;height:48px;margin:-2px 0 -2px -6px}}
+.neon-wait .scene::before,.neon-wait .word::before{opacity:0}
+.neon-go .scene::before,.neon-go .word::before{animation:neon 2.6s linear both}
+/* two short flashes, then on: never more than three flashes in a second */
+@keyframes neon{
+0%,5%{opacity:0}9%{opacity:.06}13%{opacity:.03}18%{opacity:.1}22%{opacity:.07}27%{opacity:.16}30%{opacity:.12}
+32%{opacity:.2}33%{opacity:1}38.5%{opacity:.92}41.5%,49.5%{opacity:0}50.5%{opacity:.8}56%{opacity:.72}59%{opacity:0}77%{opacity:0;filter:none}
+78.2%{opacity:1;filter:brightness(1.35)}100%{opacity:1;filter:none}}
